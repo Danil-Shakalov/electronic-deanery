@@ -1,0 +1,40 @@
+package deanery;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/** Учебная группа. Копия делит аудиторию с оригиналом (поверхностная копия). */
+public class Group {
+    private String name;
+    private final Room room;
+    private final List<Student> students = new ArrayList<>();
+
+    public Group(String name, Room room) {
+        this.name = name;
+        this.room = room;
+    }
+
+    /** Поверхностная копия: ссылка на Room копируется, сам Room — общий. */
+    public Group(Group other) {
+        this.name = other.name;
+        this.room = other.room;
+        this.students.addAll(other.students);
+    }
+
+    public void addStudent(Student student) {
+        students.add(student);
+    }
+
+    public void rename(String name) {
+        this.name = name;
+    }
+
+    public Room getRoom() {
+        return room;
+    }
+
+    public String describe() {
+        return "Группа " + name + ", студентов: " + students.size() + ", аудитория " + room.getNumber()
+                + " (мест " + room.getCapacity() + ")";
+    }
+}
